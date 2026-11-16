@@ -7,6 +7,7 @@ import {
 } from "@/data/economics-chapters";
 
 export const Route = createFileRoute("/products/full-course-economics")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/products/full-course-economics" }],
     meta: [

@@ -73,6 +73,7 @@ const pageDescription =
   "Take a free full-length WU BBE mock exam online: 34 questions, 2 hours, wi2 scoring. Free account, no credit card. Start your diagnostic now.";
 
 export const Route = createFileRoute("/demo-mock")({
+  ssr: false,
   head: () => ({
     scripts: [
       {

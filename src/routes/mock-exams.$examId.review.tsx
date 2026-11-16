@@ -28,6 +28,7 @@ const ExamResultOverview = lazy(() =>
 );
 
 export const Route = createFileRoute("/mock-exams/$examId/review")({
+  ssr: false,
   head: ({ params }) => ({
     links: [
       { rel: "canonical", href: `https://bbe-school.com/mock-exams/${params.examId}/review` },

@@ -77,6 +77,7 @@ const pageDescription =
   "Kostenlose vollständige WiSo-Probeprüfung: 33 Fragen, 2 Stunden, Teilpunktesystem. Kostenloses Konto, keine Kreditkarte. Starte deine Diagnose jetzt.";
 
 export const Route = createFileRoute("/wiso/demo-mock")({
+  ssr: false,
   head: () => ({
     scripts: [
       {

@@ -30,6 +30,7 @@ import { Clock, FileText, PlayCircle, Timer, Trophy } from "lucide-react";
 import { ExamStartAnswerMode } from "@/components/mock-exam/ExamStartAnswerMode";
 
 export const Route = createFileRoute("/mock-exams/")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/mock-exams" }],
     meta: [

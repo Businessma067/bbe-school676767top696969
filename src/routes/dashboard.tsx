@@ -93,6 +93,7 @@ function parseDashboardTab(raw: unknown): DashboardTab {
 }
 
 export const Route = createFileRoute("/dashboard")({
+  ssr: false,
   component: DashboardRoutePage,
   validateSearch: (search: Record<string, unknown>): { tab?: DashboardTab } => {
     if (search.tab == null || search.tab === "") return {};

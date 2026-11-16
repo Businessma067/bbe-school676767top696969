@@ -14,6 +14,7 @@ const PATH = "/wiso/products/full-course-economics" as const;
 const CHAPTERS = WISO_ECONOMICS_BOOK_TOC.map((c) => ({ num: c.num, title: c.title }));
 
 export const Route = createFileRoute("/wiso/products/full-course-economics")({
+  ssr: false,
   head: () => ({
     links: [...hreflangLinks(PATH), { rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

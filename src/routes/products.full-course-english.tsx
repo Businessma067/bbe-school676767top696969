@@ -3,6 +3,7 @@ import { EnglishTasksPage } from "@/components/EnglishTasksPage";
 import { RequireFullCourse } from "@/components/RequireFullCourse";
 
 export const Route = createFileRoute("/products/full-course-english")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/products/full-course-english" }],
     meta: [
