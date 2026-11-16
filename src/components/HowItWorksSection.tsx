@@ -1,3 +1,4 @@
+import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
@@ -361,9 +362,9 @@ function HowItWorksLive({
 }) {
   if (track === "wiso") {
     return (
-      <Suspense fallback={null}>
+      <ClientOnly fallback={null}><Suspense fallback={null}>
         <WisoHowItWorksDemo tab={tab} slideKey={slideKey} rest={BBE_REST} />
-      </Suspense>
+      </Suspense></ClientOnly>
     );
   }
   const rest = track === "bbe" ? BBE_REST : 1;
@@ -378,7 +379,7 @@ function HowItWorksLive({
     else demo = <CourseFlashDemo rest={rest} lockCopy={lockCopy} />;
   } else if (slideKey === "math") demo = <CourseMathDemo rest={rest} lockCopy={lockCopy} />;
   else if (slideKey === "english") demo = <CourseEnglishDemo rest={rest} lockCopy={lockCopy} />;
-  return <Suspense fallback={null}>{demo}</Suspense>;
+  return <ClientOnly fallback={null}><Suspense fallback={null}>{demo}</Suspense></ClientOnly>;
 }
 
 export function HowItWorksSection({

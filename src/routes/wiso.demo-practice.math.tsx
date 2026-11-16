@@ -16,6 +16,7 @@ const PATH = "/wiso/demo-practice/math" as const;
 const DEMO_WISO_MATH_CHAPTERS = withDemoMathChapterLayout(WISO_MATH_CHAPTERS);
 
 export const Route = createFileRoute("/wiso/demo-practice/math")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

@@ -3,6 +3,7 @@ import { MathTasksPage } from "@/components/MathTasksPage";
 import { RequireFullCourse } from "@/components/RequireFullCourse";
 
 export const Route = createFileRoute("/products/full-course-math")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/products/full-course-math" }],
     meta: [

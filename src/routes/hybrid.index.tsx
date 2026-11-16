@@ -29,6 +29,7 @@ const PATH = "/hybrid" as const;
 const TEAL = "#0F766E";
 
 export const Route = createFileRoute("/hybrid/")({
+  ssr: false,
   head: () => ({
     links: [...hreflangLinks(PATH), { rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

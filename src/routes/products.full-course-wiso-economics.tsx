@@ -14,6 +14,7 @@ const CHAPTERS = WISO_ECONOMICS_BOOK_TOC.map((c) => ({ num: c.num, title: c.titl
  * per-chapter lazy banks (same as /wiso/products/full-course-economics).
  */
 export const Route = createFileRoute("/products/full-course-wiso-economics")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/products/full-course-wiso-economics" }],
     meta: [

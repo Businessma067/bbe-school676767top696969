@@ -7,6 +7,7 @@ import { socialImageMetaForPath } from "@/lib/seo/social-image";
 const PATH = "/wiso/products/full-course-math" as const;
 
 export const Route = createFileRoute("/wiso/products/full-course-math")({
+  ssr: false,
   head: () => ({
     links: [...hreflangLinks(PATH), { rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

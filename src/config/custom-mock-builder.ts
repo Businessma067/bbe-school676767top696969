@@ -1,4 +1,11 @@
-import { CHAPTER_TITLES } from "@/data/textbook-pages";
+// Titles inlined so this tiny config never drags the theory bundle into every page.
+const CHAPTER_TITLES: Record<number, string> = {
+  2: "Basic economic concepts",
+  3: "Focus on different types of businesses",
+  4: "Forms of business ownership and sources of finance",
+  5: "Marketing",
+  6: "Accounting — keeping record of business transactions",
+};
 import { SCORING_CONFIG } from "@/config/scoring-config";
 
 /** Minutes allotted per question for Custom Mock Builder timed mode. */

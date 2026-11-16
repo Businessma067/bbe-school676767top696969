@@ -7,6 +7,7 @@ import {
 import { socialImageMetaForPath } from "@/lib/seo/social-image";
 
 export const Route = createFileRoute("/demo-practice/math")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/demo-practice/math" }],
     meta: [

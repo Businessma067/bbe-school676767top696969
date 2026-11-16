@@ -3,6 +3,7 @@ import { EnglishTasksPage } from "@/components/EnglishTasksPage";
 import { socialImageMetaForPath } from "@/lib/seo/social-image";
 
 export const Route = createFileRoute("/demo-practice/english")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/demo-practice/english" }],
     meta: [

@@ -18,6 +18,7 @@ const CHAPTERS = WISO_ECONOMICS_BOOK_TOC.filter((c) => !c.blank).map((c) => ({
 const WISO_DEMO_ECON_FREE_LIMIT = 8;
 
 export const Route = createFileRoute("/wiso/demo-practice/economics")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

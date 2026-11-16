@@ -34,6 +34,7 @@ const PATH = "/wiso/mock-exams" as const;
 const INDIGO = "#3730A3";
 
 export const Route = createFileRoute("/wiso/mock-exams")({
+  ssr: false,
   head: () => ({
     links: [...hreflangLinks(PATH), { rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

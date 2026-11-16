@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 type MathSearch = { chapter?: number; view?: "split" };
 
 export const Route = createFileRoute("/hybrid/math")({
+  ssr: false,
   validateSearch: (search: Record<string, unknown>): MathSearch => {
     const raw = search.chapter;
     const n = typeof raw === "number" ? raw : typeof raw === "string" ? Number(raw) : NaN;

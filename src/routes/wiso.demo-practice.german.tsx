@@ -14,6 +14,7 @@ import { Loader2 } from "lucide-react";
 const PATH = "/wiso/demo-practice/german" as const;
 
 export const Route = createFileRoute("/wiso/demo-practice/german")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: `https://bbe-school.com${PATH}` }],
     meta: [

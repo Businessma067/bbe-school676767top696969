@@ -19,6 +19,7 @@ import { HYBRID_ACCENT } from "@/lib/hybrid-course";
 import { patchHybridProgress, loadHybridProgress } from "@/lib/hybrid-progress";
 
 export const Route = createFileRoute("/hybrid/course")({
+  ssr: false,
   head: () => ({
     links: [{ rel: "canonical", href: "https://bbe-school.com/hybrid/course" }],
     meta: [

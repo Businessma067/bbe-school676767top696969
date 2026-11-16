@@ -62,6 +62,7 @@ const Ti30MathPrint = lazy(() =>
 );
 
 export const Route = createFileRoute("/mock-exams/$examId/take")({
+  ssr: false,
   validateSearch: (search: Record<string, unknown>) => ({
     timed: search.timed === true || search.timed === "true",
     answerSheet: search.answerSheet !== false && search.answerSheet !== "false",
