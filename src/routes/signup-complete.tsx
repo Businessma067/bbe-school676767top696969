@@ -19,7 +19,7 @@ import { recordSignupCountry } from "@/lib/signup-country";
 const DEMO_AFTER_SIGNUP = "/demo-practice";
 
 /** Let the Google Ads tag register before leaving the conversion URL. */
-const CONTINUE_DELAY_MS = 2000;
+const CONTINUE_DELAY_MS = 700;
 
 /** Exact URL restore (keeps /de|/uk prefixes and search). */
 function goToContinue(path: string) {
