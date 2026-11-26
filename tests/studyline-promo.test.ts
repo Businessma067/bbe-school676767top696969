@@ -133,11 +133,11 @@ async function lookup(
 }
 
 describe("STUDYLINE conditions", () => {
-  test("gives 5% on every paid course without a per-course use limit", async () => {
+  test("gives 10% on every paid course without a per-course use limit", async () => {
     for (const slug of ["full-course", "wiso-full-course", "hybrid-full-course"]) {
       const { result } = await lookup("new-account", slug);
       expect(result.ok).toBe(true);
-      if (result.ok) expect(result.discountPct).toBe(5);
+      if (result.ok) expect(result.discountPct).toBe(10);
     }
   });
 
@@ -148,7 +148,7 @@ describe("STUDYLINE conditions", () => {
       emptyState({ binding: "STUDYLINE", usages: ["STUDYLINE"] }),
     );
     expect(result.ok).toBe(true);
-    if (result.ok) expect(result.discountPct).toBe(5);
+    if (result.ok) expect(result.discountPct).toBe(10);
   });
 
   test("rejects switching to another partner promocode", async () => {

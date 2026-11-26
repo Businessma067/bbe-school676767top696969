@@ -183,10 +183,10 @@ describe("VSTUPUNI conditions", () => {
 });
 
 describe("STUDYLINE still account-wide partner", () => {
-  test("keeps 5% and blocks switching to VSTUPUNI", async () => {
+  test("keeps 10% and blocks switching to VSTUPUNI", async () => {
     const { result } = await lookup("STUDYLINE", "new-account", "full-course");
     expect(result.ok).toBe(true);
-    if (result.ok) expect(result.discountPct).toBe(5);
+    if (result.ok) expect(result.discountPct).toBe(10);
 
     const blocked = await lookup(
       "VSTUPUNI",

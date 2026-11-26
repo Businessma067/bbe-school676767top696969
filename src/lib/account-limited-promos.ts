@@ -3,7 +3,7 @@
  * Activating any of these locks that account to that single partner code.
  */
 export const ACCOUNT_LIMITED_DISCOUNT_CODES = {
-  STUDYLINE: { discountPct: 5, name: "Studyline" },
+  STUDYLINE: { discountPct: 10, name: "Studyline" },
   VSTUPUNI: { discountPct: 10, name: "Vstup Uni" },
   STARTSTUDY: { discountPct: 10, name: "Start Study" },
   STUDYGUIDE: { discountPct: 10, name: "Study Guide" },
