@@ -6,7 +6,7 @@ import {
   buildExamAnalytics,
   handoffFromStoredMockAnswers,
 } from "@/lib/mock-exam-analytics";
-import { adminGetCustomMockPaper } from "@/lib/admin.functions";
+import { adminGetCustomMockPaper, adminGetMockAttempt } from "@/lib/admin.functions";
 import type { AdminMockRow } from "@/lib/admin-types";
 import { ExamResultOverview } from "@/components/mock-exam/ExamResultOverview";
 import { ReviewViewToggle, TaskReviewWorkspace } from "@/components/mock-exam/ExamTaskReview";
@@ -24,6 +24,8 @@ export function AdminMockAttemptReview({
   onBack: () => void;
 }) {
   const getCustomPaper = useServerFn(adminGetCustomMockPaper);
+  const getAttempt = useServerFn(adminGetMockAttempt);
+  const [savedMock, setSavedMock] = useState<AdminMockRow>(mock);
   const [exam, setExam] = useState<MockExamSummary | null>(null);
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [examTrack, setExamTrack] = useState<"bbe" | "wiso">("bbe");
@@ -34,11 +36,11 @@ export function AdminMockAttemptReview({
 
   const attempt = useMemo(
     () =>
-      handoffFromStoredMockAnswers(mock.answers, {
-        timed: mock.timed,
-        secondsTaken: mock.secondsTaken,
+      handoffFromStoredMockAnswers(savedMock.answers, {
+        timed: savedMock.timed,
+        secondsTaken: savedMock.secondsTaken,
       }),
-    [mock.answers, mock.secondsTaken, mock.timed],
+    [savedMock],
   );
 
   useEffect(() => {
@@ -46,10 +48,15 @@ export function AdminMockAttemptReview({
     setReady(false);
     setLoadError(null);
     (async () => {
-      const payload = mock.answers as Record<string, unknown> | null;
+      const fresh = await getAttempt({ data: { userId, attemptId: mock.id } });
+      if (cancelled) return;
+      setSavedMock(fresh);
+      setCurrentIndex(0);
+      setShowTaskReview(false);
+      const payload = fresh.answers as Record<string, unknown> | null;
       if (payload && Array.isArray(payload.questions) && payload.questions.length > 0) {
         setQuestions(payload.questions as ExamQuestion[]);
-        setExamTrack(payload.track === "wiso" ? "wiso" : "bbe");
+        setExamTrack(payload.track === "wiso" || fresh.examId.startsWith("wiso-") ? "wiso" : "bbe");
         setReady(true);
         return;
       }
@@ -90,7 +97,7 @@ export function AdminMockAttemptReview({
     return () => {
       cancelled = true;
     };
-  }, [mock.examId, mock.answers, userId, getCustomPaper]);
+  }, [mock.id, mock.examId, userId, getCustomPaper, getAttempt]);
 
   const uiLocale = examTrack === "wiso" ? "de" : "en";
   const analytics = useMemo(

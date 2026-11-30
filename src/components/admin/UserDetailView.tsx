@@ -7,6 +7,8 @@ import { HEATMAP_LEVEL_COLORS, accuracyToLevel } from "@/lib/study-progress";
 import type { AdminMockRow, AdminUserDetail } from "@/lib/admin-types";
 import { formatAmountMinor } from "@/lib/payment-display";
 import { whatsAppHref } from "@/lib/phone-country";
+import { Button } from "@/components/ui/button";
+import { matchesAdminMockKind, type AdminMockKind } from "@/lib/admin-mock-review";
 
 const TABS = [
   "Overview",
@@ -313,6 +315,7 @@ function TasksTab({ detail }: { detail: AdminUserDetail }) {
 
 function MocksTab({ detail }: { detail: AdminUserDetail }) {
   const [reviewMock, setReviewMock] = useState<AdminMockRow | null>(null);
+  const [kind, setKind] = useState<AdminMockKind>("all");
   const withAnswers = detail.mocks.filter((m) => m.hasReview).length;
 
   if (reviewMock) {
@@ -327,6 +330,11 @@ function MocksTab({ detail }: { detail: AdminUserDetail }) {
 
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Exam type">
+        {([['all', 'All attempts'], ['mock', 'Mock exams'], ['builder', 'Mock Builder']] as const).map(([value, label]) => (
+          <Button key={value} size="sm" variant={kind === value ? "default" : "outline"} aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</Button>
+        ))}
+      </div>
       <p className="text-sm text-muted-foreground">
         {withAnswers > 0
           ? `${withAnswers} of ${detail.mocks.length} attempt(s) have saved answers — open View answers for the full student review.`
@@ -345,7 +353,7 @@ function MocksTab({ detail }: { detail: AdminUserDetail }) {
           { key: "timed", label: "Timed" },
           { key: "review", label: "Review" },
         ]}
-        rows={detail.mocks.map((m) => ({
+        rows={detail.mocks.filter((m) => matchesAdminMockKind(m.examId, kind)).map((m) => ({
           date: fmtDate(m.completedAt ?? m.startedAt),
           exam: m.examTitle,
           status: m.status,
@@ -354,13 +362,13 @@ function MocksTab({ detail }: { detail: AdminUserDetail }) {
           time: fmtDuration(m.secondsTaken),
           timed: m.timed ? "Yes" : "No",
           review: m.hasReview ? (
-            <button
+            <Button variant="outline" size="sm"
               type="button"
               onClick={() => setReviewMock(m)}
               className="rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-sm font-semibold text-primary hover:bg-primary/15"
             >
-              View answers
-            </button>
+              Detailed analysis
+            </Button>
           ) : (
             <span className="text-xs text-muted-foreground" title="Statement marks were not stored for this attempt">
               Score only

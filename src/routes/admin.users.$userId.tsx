@@ -12,6 +12,11 @@ export const Route = createFileRoute("/admin/users/$userId")({
     links: [{ rel: "canonical", href: `https://bbe-school.com/admin/users/${params.userId}` }],
     meta: [
       { title: "User detail · Admin · BBE School" },
+      { name: "description", content: "Student progress, mock exam and Mock Builder analysis for BBE School administrators." },
+      { property: "og:title", content: "Student analysis · Admin · BBE School" },
+      { property: "og:description", content: "Review a student's saved mock exam scores, answers and progress." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

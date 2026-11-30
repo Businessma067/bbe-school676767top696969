@@ -7,6 +7,7 @@ import { adminGetMockExamStats } from "@/lib/admin.functions";
 import type { AdminMockAttemptRow, AdminMockExamStats } from "@/lib/admin-mock-stats";
 import type { AdminMockRow } from "@/lib/admin-types";
 import { Button } from "@/components/ui/button";
+import { matchesAdminMockKind, type AdminMockKind } from "@/lib/admin-mock-review";
 
 export const Route = createFileRoute("/admin/mock-stats")({
   component: AdminMockStatsPage,
@@ -45,6 +46,7 @@ function toAdminMockRow(exam: AdminMockExamStats, attempt: AdminMockAttemptRow):
 function AdminMockStatsPage() {
   const load = useServerFn(adminGetMockExamStats);
   const [exams, setExams] = useState<AdminMockExamStats[]>([]);
+  const [kind, setKind] = useState<AdminMockKind>("all");
   const [examId, setExamId] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -71,6 +73,7 @@ function AdminMockStatsPage() {
   }, [load]);
 
   const exam = exams.find((e) => e.examId === examId);
+  const filteredExams = exams.filter((e) => matchesAdminMockKind(e.examId, kind));
   const maxBucket = Math.max(1, ...(exam?.distribution ?? [0]));
   const attempts = useMemo(
     () => (exam?.attempts ?? []).filter((a) => a.email.toLowerCase().includes(search.toLowerCase())),
@@ -91,6 +94,15 @@ function AdminMockStatsPage() {
 
   return (
     <AdminLayout title="Mock exam statistics" wide>
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Exam type">
+        {([['all', 'All exams'], ['mock', 'Mock exams'], ['builder', 'Mock Builder']] as const).map(([value, label]) => (
+          <Button key={value} size="sm" variant={kind === value ? "default" : "outline"} aria-pressed={kind === value} onClick={() => {
+            setKind(value);
+            setExamId(exams.find((e) => matchesAdminMockKind(e.examId, value))?.examId ?? "");
+            setOpenA(null); setOpenQ(null);
+          }}>{label}</Button>
+        ))}
+      </div>
       {loading ? <p className="text-sm text-muted-foreground">Loading…</p> : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {!loading && !error && exams.length === 0 ? (
@@ -108,7 +120,7 @@ function AdminMockStatsPage() {
             }}
             className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
           >
-            {exams.map((e) => (
+            {filteredExams.map((e) => (
               <option key={e.examId} value={e.examId}>
                 {e.title} ({e.attemptCount})
               </option>
@@ -263,7 +275,7 @@ function AdminMockStatsPage() {
                                 className="rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-sm font-semibold text-primary hover:bg-primary/15"
                                 onClick={() => setReview({ exam, attempt: a })}
                               >
-                                View answers
+                                Detailed analysis
                               </Button>
                               <Button variant="link" size="sm"
                                 type="button"

@@ -38,6 +38,11 @@ const AdminCustomMockInput = z.object({
   examId: z.string().min(1),
 });
 
+const AdminMockAttemptInput = z.object({
+  userId: z.string().uuid(),
+  attemptId: z.string().uuid(),
+});
+
 const TimelineInput = z.object({
   userId: z.string().uuid(),
   page: z.number().int().min(1).default(1),
@@ -364,6 +369,20 @@ export const adminGetUserDetail = createServerFn({ method: "POST" })
   });
 
 /** Load another user's Custom Mock Builder paper for admin answer review. */
+export const adminGetMockAttempt = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .inputValidator((d: unknown) => AdminMockAttemptInput.parse(d))
+  .handler(async ({ context, data }) => {
+    const { mapAdminMockRow } = await import("@/lib/admin-mock-review");
+    const { data: row, error } = await context.supabaseAdmin
+      .from("mock_attempts").select("*")
+      .eq("id", data.attemptId).eq("user_id", data.userId).maybeSingle();
+    if (error) throw new Error("Could not load this student's exam attempt.");
+    if (!row) throw new Error("This exam attempt is no longer available.");
+    return mapAdminMockRow(row as Record<string, unknown>);
+  });
+
+/** Load another user's Custom Mock Builder paper for admin answer review. */
 export const adminGetCustomMockPaper = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
   .inputValidator((d: unknown) => AdminCustomMockInput.parse(d))
@@ -551,13 +570,14 @@ export const adminGetMockExamStats = createServerFn({ method: "GET" })
     for (let from = 0; ; from += 1000) {
       const { data, error } = await db
         .from("mock_attempts")
-        .select("id, user_id, exam_id, exam_title, points_earned, points_total, seconds_taken, completed_at, answers, timed")
+        .select("id, user_id, exam_id, exam_title, points_earned, points_total, seconds_taken, completed_at, answers, timed, progress, flags")
         .or("status.eq.submitted,status.is.null")
         .order("completed_at", { ascending: false })
         .order("id", { ascending: true })
         .range(from, from + 999);
       if (error) throw new Error(error.message);
-      rows.push(...((data ?? []) as typeof rows));
+      const { enrichMockAnswersForReview } = await import("@/lib/admin-mock-review");
+      rows.push(...(data ?? []).map((row) => ({ ...row, answers: enrichMockAnswersForReview(row as Record<string, unknown>) })));
       if (!data || data.length < 1000) break;
     }
 
