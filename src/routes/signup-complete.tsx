@@ -154,7 +154,10 @@ function SignupCompletePage() {
     setAskPhone(false);
   };
 
-  const goContinue = () => goToContinue(continueTo);
+  const goContinue = async () => {
+    await loadGtagNow(2500);
+    goToContinue(continueTo);
+  };
 
   if (!allowed) {
     return (

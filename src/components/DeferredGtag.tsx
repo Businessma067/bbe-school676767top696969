@@ -3,10 +3,6 @@ import { useEffect } from "react";
 /** Google Ads conversion / remarketing tag (gtag.js). */
 const GOOGLE_ADS_ID = "AW-18483566972";
 
-/**
- * Load gtag after idle so it stays off the critical path.
- * Still configures the Ads ID for conversion / remarketing measurement.
- */
 /** Load gtag now; resolves once the script loaded (or failed / timed out). */
 export function loadGtagNow(maxWaitMs = 2500): Promise<void> {
   if (typeof document === "undefined") return Promise.resolve();
@@ -28,7 +24,7 @@ function injectGtag(): Promise<void> {
       w.gtag =
         w.gtag ||
         function gtag(...args: unknown[]) {
-          w.dataLayer!.push(args);
+          w.dataLayer?.push(args);
         };
       w.gtag("js", new Date());
       w.gtag("config", GOOGLE_ADS_ID);

@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Verify immediate signup-success tag loading, duplicate-load prevention, failure timeout, and manual continuation; leave production unpublished.
 - [x] Give admins reliable full student analysis for saved mock and Mock Builder attempts, with exam-type filters; real submitted papers, timing, scores, answers and explanations browser-verified; 11 regression tests pass. Historical score-only answers cannot be recovered.
 - [x] Fix unlock-code redemption and BBE/WiSo switching on shared account pages; promo submission regressions pass and signed-in dashboard/account switching is browser-verified. No live one-time code was consumed.
 - [x] Finish admin mock statistics, preserve submitted answer snapshots, and verify real saved mock and Mock Builder results through admin review.
