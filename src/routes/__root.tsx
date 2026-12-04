@@ -137,6 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "BBE School" },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico?v=7", sizes: "any" },
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png?v=7" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png?v=7" },
       { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48.png?v=7" },
