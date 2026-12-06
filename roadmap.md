@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Fix progress persistence/server errors first: replace filesystem-dependent tracking with durable database writes, preserve existing task records without duplicate mirroring, and verify authenticated write/read flows. Awaiting approval of the broader persistence change.
+- [ ] Fix economics saved chapter progress and global revision count without eagerly loading all question banks; verify reload and revision navigation after approval.
+- [ ] Then fix the theory-demo loading hook crash and verify delayed chapter loading.
+- [ ] Then verify visitor-to-admin support delivery and replies; the old missing-table finding is stale (the live messages table contains persisted rows).
 - [x] Verify immediate signup-success tag loading, duplicate-load prevention, failure timeout, and manual continuation: 11 related tests pass, signed-in test account reaches the demo after a blocked-tag timeout, preview build OK. Real email/Google signup and Google receipt remain unverified; production left unpublished.
 - [x] Give admins reliable full student analysis for saved mock and Mock Builder attempts, with exam-type filters; real submitted papers, timing, scores, answers and explanations browser-verified; 11 regression tests pass. Historical score-only answers cannot be recovered.
 - [x] Fix unlock-code redemption and BBE/WiSo switching on shared account pages; promo submission regressions pass and signed-in dashboard/account switching is browser-verified. No live one-time code was consumed.
