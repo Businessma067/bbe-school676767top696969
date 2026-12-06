@@ -1,6 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
 import { enrollmentConveysAccess } from "@/lib/enrollment-access";
-import { mirrorTaskAttempt } from "@/lib/activity-tracker";
 import type { MockExamSession } from "@/lib/mock-exam-session";
 import type { ExamQuestion } from "@/lib/mock-exams";
 import { queueMockSave } from "@/lib/mock-save-queue";
@@ -191,20 +190,7 @@ export async function recordTaskAttempt(input: {
   const userId = await currentUserId();
   if (!userId) return;
 
-  // Always mirror to local admin store first so /admin sees attempts even if Supabase schema lags.
-  void mirrorTaskAttempt({
-    subject: input.subject,
-    chapter: input.chapter,
-    taskKey: input.taskKey,
-    taskTitle: input.taskTitle ?? null,
-    correctCount: input.correctCount,
-    statementCount: input.statementCount,
-    durationSeconds: input.durationSeconds ?? null,
-    statementResults: input.statementResults ?? null,
-    source: input.source ?? "web",
-  });
-
-  // Base columns only — extended analytics columns may not exist until migration is applied.
+  // One durable record shared by student progress and admin analytics.
   const { error } = await supabase.from("task_attempts").insert({
     user_id: userId,
     subject: input.subject,
@@ -214,6 +200,9 @@ export async function recordTaskAttempt(input: {
     correct_count: input.correctCount,
     statement_count: input.statementCount,
     is_passed: input.correctCount === input.statementCount,
+    duration_seconds: input.durationSeconds ?? null,
+    statement_results: input.statementResults ?? null,
+    source: input.source ?? "web",
   });
   if (error) {
     console.error("recordTaskAttempt", error);

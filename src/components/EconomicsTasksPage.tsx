@@ -1,4 +1,5 @@
 import { recordTaskAttempt } from "@/lib/user-progress";
+import { economicsChapterIds, economicsRevisionCount, summarizeEconomicsChapter } from "@/lib/economics-progress";
 import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,6 @@ import { DifficultyBars } from "@/components/DifficultyBars";
 import { TaskContentLangToggle } from "@/components/TaskContentLangToggle";
 import {
   UnansweredIndicator,
-  countUnansweredTasks,
 } from "@/components/UnansweredIndicator";
 import { useSetPracticeCase } from "@/lib/practice-case-context";
 import { remainingPhantomLocks, takeVisibleTasks } from "@/lib/visible-locked-tasks";
@@ -181,6 +181,10 @@ export function EconomicsTasksPage({
   const skipNextIdxResetRef = useRef(false);
   const [theoryChapter, setTheoryChapter] = useState<number | null>(null);
   const [progress, setProgress] = useState<Progress>(() => loadProgress(STORAGE_KEY));
+  const progressTrack = STORAGE_KEY.includes("wiso") ? "wiso" : "bbe";
+  const chapterIds = (num: number) =>
+    casesByChapter.get(num)?.map(c => c.id) ?? economicsChapterIds(progressTrack, num);
+  const revisionCount = economicsRevisionCount(progress);
   const timed = useTimedSession();
 
   type ExplanationData = { classic_explanation: string; textbook_context: string; highlight_text: string };
@@ -586,17 +590,13 @@ export function EconomicsTasksPage({
   };
 
   const resetChapter = (ch: number) => {
-    const list = byChapter.get(ch) ?? [];
-    resetCaseIds(list.map((c) => c.id));
+    resetCaseIds(chapterIds(ch));
   };
 
   const [customResetOpen, setCustomResetOpen] = useState(false);
 
   const chapterProgress = (ch: number) => {
-    const list = byChapter.get(ch) ?? [];
-    if (list.length === 0) return { pct: 0, done: 0, total: 0 };
-    const done = list.filter((c) => progress.passed.includes(c.id)).length;
-    return { pct: Math.round((done / list.length) * 100), done, total: list.length };
+    return summarizeEconomicsChapter(chapterIds(ch), progress, freeLimitPerChapter);
   };
 
   return (
@@ -652,20 +652,12 @@ export function EconomicsTasksPage({
             <ul className="practice-scroll min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pr-1">
               {CHAPTERS.map((ch) => {
                 const list = byChapter.get(ch.num) ?? [];
-                const done = list.filter((c) => progress.passed.includes(c.id)).length;
-                const total = list.length;
-                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+                const { done, total, pct, retry, unanswered: chapterUnanswered } = chapterProgress(ch.num);
                 const isOpen = !!expanded[ch.num];
                 const isActiveCh = activeChapter === ch.num;
                 const isDemo = Number.isFinite(freeLimitPerChapter);
                 const unanswered = isDemo
-                  ? countUnansweredTasks(
-                      list.map((c, i) => ({
-                        id: c.id,
-                        locked: isLocked(ch.num, i),
-                      })),
-                      progress,
-                    )
+                  ? chapterUnanswered
                   : 0;
                 const visibleTasks = takeVisibleTasks(list, (_task, i) => isLocked(ch.num, i));
                 const phantomSlots = remainingPhantomLocks(
@@ -721,7 +713,7 @@ export function EconomicsTasksPage({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        if (done + (list.filter((c) => progress.revision.includes(c.id)).length) === 0) return;
+                        if (done + retry === 0) return;
                         if (window.confirm(`Reset all progress for Chapter ${ch.num}?`)) resetChapter(ch.num);
                       }}
                       title={`Reset Chapter ${ch.num}`}
@@ -851,9 +843,9 @@ export function EconomicsTasksPage({
                   </span>
                   <span className={cn(
                     "rounded-full px-2 py-0.5 text-[10px] font-bold",
-                    revisionCases.length > 0 ? "bg-destructive text-destructive-foreground" : "bg-secondary text-muted-foreground",
+                    revisionCount > 0 ? "bg-destructive text-destructive-foreground" : "bg-secondary text-muted-foreground",
                   )}>
-                    {revisionCases.length}
+                    {revisionCount}
                   </span>
                 </div>
               </button>

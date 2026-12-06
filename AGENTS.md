@@ -38,3 +38,5 @@
 - Monobank notifications must pass raw-body signature verification before payment synchronization so only the provider can trigger privileged updates.
 - Chat case context remains validated, structured user-role data, never system instructions, to preserve the tutor's trusted instruction boundary.
 - Keep the WiSo catalog independent of question banks and load curated papers asynchronously for take, review, and admin statistics; missing catalog entries must not be used to reduce startup memory.
+- Persist activity, presence, flashcard and theory updates in authenticated database tables, never filesystem mirrors; task attempts have one durable write shared with admin analytics to prevent Worker failures and duplicates.
+- Keep economics chapter IDs in a lightweight catalog matching the lazy source banks; saved chapter/revision counters and resets must not depend on which bank has been opened.
