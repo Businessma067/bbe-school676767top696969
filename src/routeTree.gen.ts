@@ -151,6 +151,7 @@ import { Route as WisoTutorExamSubjectRouteImport } from './routes/wiso.tutor-ex
 import { Route as ApiPublicPaymentWebhookRouteImport } from './routes/api/public/payment.webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as WisoDemoPracticeFlashcardsIndexRouteImport } from './routes/wiso.demo-practice.flashcards.index'
 import { Route as WisoDemoPracticeFlashcardsSubjectRouteImport } from './routes/wiso.demo-practice.flashcards.$subject'
 import { Route as WisoDemoPracticeMatchingIndexRouteImport } from './routes/wiso.demo-practice.matching.index'
@@ -888,6 +889,12 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
   path: '/lovable/email/auth/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WisoDemoPracticeFlashcardsIndexRoute =
   WisoDemoPracticeFlashcardsIndexRouteImport.update({
     id: '/',
@@ -1068,6 +1075,7 @@ export interface FileRoutesByFullPath {
   '/api/public/payment/webhook': typeof ApiPublicPaymentWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/wiso/demo-practice/flashcards/$subject': typeof WisoDemoPracticeFlashcardsSubjectRoute
   '/wiso/demo-practice/matching/$subject': typeof WisoDemoPracticeMatchingSubjectRoute
   '/wiso/demo-practice/tutor-exam/$subject': typeof WisoDemoPracticeTutorExamSubjectRoute
@@ -1196,6 +1204,7 @@ export interface FileRoutesByTo {
   '/api/public/payment/webhook': typeof ApiPublicPaymentWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/wiso/demo-practice/flashcards/$subject': typeof WisoDemoPracticeFlashcardsSubjectRoute
   '/wiso/demo-practice/matching/$subject': typeof WisoDemoPracticeMatchingSubjectRoute
   '/wiso/demo-practice/tutor-exam/$subject': typeof WisoDemoPracticeTutorExamSubjectRoute
@@ -1347,6 +1356,7 @@ export interface FileRoutesById {
   '/api/public/payment/webhook': typeof ApiPublicPaymentWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/wiso/demo-practice/flashcards/$subject': typeof WisoDemoPracticeFlashcardsSubjectRoute
   '/wiso/demo-practice/matching/$subject': typeof WisoDemoPracticeMatchingSubjectRoute
   '/wiso/demo-practice/tutor-exam/$subject': typeof WisoDemoPracticeTutorExamSubjectRoute
@@ -1499,6 +1509,7 @@ export interface FileRouteTypes {
     | '/api/public/payment/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/lovable/email/transactional/preview'
     | '/wiso/demo-practice/flashcards/$subject'
     | '/wiso/demo-practice/matching/$subject'
     | '/wiso/demo-practice/tutor-exam/$subject'
@@ -1627,6 +1638,7 @@ export interface FileRouteTypes {
     | '/api/public/payment/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/lovable/email/transactional/preview'
     | '/wiso/demo-practice/flashcards/$subject'
     | '/wiso/demo-practice/matching/$subject'
     | '/wiso/demo-practice/tutor-exam/$subject'
@@ -1777,6 +1789,7 @@ export interface FileRouteTypes {
     | '/api/public/payment/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/lovable/email/transactional/preview'
     | '/wiso/demo-practice/flashcards/$subject'
     | '/wiso/demo-practice/matching/$subject'
     | '/wiso/demo-practice/tutor-exam/$subject'
@@ -1841,6 +1854,7 @@ export interface RootRouteChildren {
   ApiPublicPaymentWebhookRoute: typeof ApiPublicPaymentWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2839,6 +2853,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wiso/demo-practice/flashcards/': {
       id: '/wiso/demo-practice/flashcards/'
       path: '/'
@@ -3356,6 +3377,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicPaymentWebhookRoute: ApiPublicPaymentWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
