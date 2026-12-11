@@ -73,3 +73,34 @@ export function DeferredGtag() {
 
   return null;
 }
+
+/** Signup conversion action (Google Ads "Sign-up", page-load event). */
+const SIGNUP_SEND_TO = "AW-18483566972/i-5SCKuWxZQdEPyy0-1E";
+
+/**
+ * Explicitly report one signup conversion (once per page load). Resolves when
+ * Google acknowledges the hit or after maxWaitMs, so navigation is never trapped.
+ */
+export function reportSignupConversion(maxWaitMs = 2500): Promise<void> {
+  if (typeof document === "undefined") return Promise.resolve();
+  const w = window as Window & {
+    __bbeSignupConversion?: Promise<void>;
+    gtag?: (...args: unknown[]) => void;
+  };
+  if (!w.__bbeSignupConversion) {
+    w.__bbeSignupConversion = loadGtagNow(maxWaitMs).then(
+      () =>
+        new Promise<void>((resolve) => {
+          const done = setTimeout(resolve, maxWaitMs);
+          w.gtag?.("event", "conversion", {
+            send_to: SIGNUP_SEND_TO,
+            event_callback: () => {
+              clearTimeout(done);
+              resolve();
+            },
+          });
+        }),
+    );
+  }
+  return w.__bbeSignupConversion;
+}

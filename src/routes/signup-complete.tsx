@@ -15,7 +15,7 @@ import {
 import { useLocalizedNavigate } from "@/hooks/use-localized-navigate";
 import { ensureOwnDemoEnrollment } from "@/lib/ensure-own-demo-enrollment";
 import { recordSignupCountry } from "@/lib/signup-country";
-import { loadGtagNow } from "@/components/DeferredGtag";
+import { reportSignupConversion } from "@/components/DeferredGtag";
 
 const DEMO_AFTER_SIGNUP = "/demo-practice";
 
@@ -118,10 +118,14 @@ function SignupCompletePage() {
   }, [navigate, lang]);
 
   useEffect(() => {
+    if (allowed) void reportSignupConversion();
+  }, [allowed]);
+
+  useEffect(() => {
     if (!allowed || askPhone) return;
     let cancelled = false;
     const minDelay = new Promise((r) => setTimeout(r, CONTINUE_DELAY_MS));
-    void Promise.all([loadGtagNow(2500), minDelay]).then(() => {
+    void Promise.all([reportSignupConversion(), minDelay]).then(() => {
       if (!cancelled) goToContinue(continueTo);
     });
     return () => {
@@ -155,7 +159,7 @@ function SignupCompletePage() {
   };
 
   const goContinue = async () => {
-    await loadGtagNow(2500);
+    await reportSignupConversion();
     goToContinue(continueTo);
   };
 
