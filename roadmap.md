@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Finish the daily signup report to info@bbe-school.com: previous-24-hour collection, fixed recipient, authenticated timer, 07:00 UTC schedule, three passing tests, rejected anonymous request, and a real accepted test send. Publish the app so the live schedule can reach the new route.
 - [ ] Fix progress persistence/server errors first: replace filesystem-dependent tracking with durable database writes, preserve existing task records without duplicate mirroring, and verify authenticated write/read flows. Awaiting approval of the broader persistence change.
 - [ ] Fix economics saved chapter progress and global revision count without eagerly loading all question banks; verify reload and revision navigation after approval.
 - [ ] Then fix the theory-demo loading hook crash and verify delayed chapter loading.

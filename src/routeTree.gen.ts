@@ -148,6 +148,7 @@ import { Route as WisoProductsFullCourseMathRouteImport } from './routes/wiso.pr
 import { Route as WisoProductsFullCourseSubjectsRouteImport } from './routes/wiso.products.full-course-subjects'
 import { Route as WisoTutorExamIndexRouteImport } from './routes/wiso.tutor-exam.index'
 import { Route as WisoTutorExamSubjectRouteImport } from './routes/wiso.tutor-exam.$subject'
+import { Route as ApiPublicJobsDailySignupReportRouteImport } from './routes/api/public/jobs/daily-signup-report'
 import { Route as ApiPublicPaymentWebhookRouteImport } from './routes/api/public/payment.webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -874,6 +875,12 @@ const WisoTutorExamSubjectRoute = WisoTutorExamSubjectRouteImport.update({
   path: '/$subject',
   getParentRoute: () => WisoTutorExamRoute,
 } as any)
+const ApiPublicJobsDailySignupReportRoute =
+  ApiPublicJobsDailySignupReportRouteImport.update({
+    id: '/api/public/jobs/daily-signup-report',
+    path: '/api/public/jobs/daily-signup-report',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentWebhookRoute = ApiPublicPaymentWebhookRouteImport.update({
   id: '/api/public/payment/webhook',
   path: '/api/public/payment/webhook',
@@ -1072,6 +1079,7 @@ export interface FileRoutesByFullPath {
   '/wiso/matching/': typeof WisoMatchingIndexRoute
   '/wiso/products/': typeof WisoProductsIndexRoute
   '/wiso/tutor-exam/': typeof WisoTutorExamIndexRoute
+  '/api/public/jobs/daily-signup-report': typeof ApiPublicJobsDailySignupReportRoute
   '/api/public/payment/webhook': typeof ApiPublicPaymentWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1201,6 +1209,7 @@ export interface FileRoutesByTo {
   '/wiso/matching': typeof WisoMatchingIndexRoute
   '/wiso/products': typeof WisoProductsIndexRoute
   '/wiso/tutor-exam': typeof WisoTutorExamIndexRoute
+  '/api/public/jobs/daily-signup-report': typeof ApiPublicJobsDailySignupReportRoute
   '/api/public/payment/webhook': typeof ApiPublicPaymentWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1353,6 +1362,7 @@ export interface FileRoutesById {
   '/wiso/matching/': typeof WisoMatchingIndexRoute
   '/wiso/products/': typeof WisoProductsIndexRoute
   '/wiso/tutor-exam/': typeof WisoTutorExamIndexRoute
+  '/api/public/jobs/daily-signup-report': typeof ApiPublicJobsDailySignupReportRoute
   '/api/public/payment/webhook': typeof ApiPublicPaymentWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1506,6 +1516,7 @@ export interface FileRouteTypes {
     | '/wiso/matching/'
     | '/wiso/products/'
     | '/wiso/tutor-exam/'
+    | '/api/public/jobs/daily-signup-report'
     | '/api/public/payment/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1635,6 +1646,7 @@ export interface FileRouteTypes {
     | '/wiso/matching'
     | '/wiso/products'
     | '/wiso/tutor-exam'
+    | '/api/public/jobs/daily-signup-report'
     | '/api/public/payment/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1786,6 +1798,7 @@ export interface FileRouteTypes {
     | '/wiso/matching/'
     | '/wiso/products/'
     | '/wiso/tutor-exam/'
+    | '/api/public/jobs/daily-signup-report'
     | '/api/public/payment/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1851,6 +1864,7 @@ export interface RootRouteChildren {
   PaymentFailedRoute: typeof PaymentFailedRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   ApiPublicMonobankWebhookRoute: typeof ApiPublicMonobankWebhookRoute
+  ApiPublicJobsDailySignupReportRoute: typeof ApiPublicJobsDailySignupReportRoute
   ApiPublicPaymentWebhookRoute: typeof ApiPublicPaymentWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -2832,6 +2846,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WisoTutorExamSubjectRouteImport
       parentRoute: typeof WisoTutorExamRoute
     }
+    '/api/public/jobs/daily-signup-report': {
+      id: '/api/public/jobs/daily-signup-report'
+      path: '/api/public/jobs/daily-signup-report'
+      fullPath: '/api/public/jobs/daily-signup-report'
+      preLoaderRoute: typeof ApiPublicJobsDailySignupReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payment/webhook': {
       id: '/api/public/payment/webhook'
       path: '/api/public/payment/webhook'
@@ -3374,6 +3395,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentFailedRoute: PaymentFailedRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   ApiPublicMonobankWebhookRoute: ApiPublicMonobankWebhookRoute,
+  ApiPublicJobsDailySignupReportRoute: ApiPublicJobsDailySignupReportRoute,
   ApiPublicPaymentWebhookRoute: ApiPublicPaymentWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
