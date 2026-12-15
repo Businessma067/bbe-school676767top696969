@@ -37,6 +37,25 @@ describe("daily signup report", () => {
     ]);
   });
 
+  it("includes every signup since a requested earlier report", () => {
+    const users = [
+      user("before", "2026-12-12T15:48:09.000Z"),
+      user("boundary", "2026-12-12T15:48:10.233Z"),
+      user("latest", "2026-12-15T19:59:59.000Z"),
+    ];
+
+    const rows = buildDailySignupRows(
+      users,
+      [],
+      new Date("2026-12-15T20:00:00.000Z"),
+      new Date("2026-12-12T15:48:10.233Z"),
+    );
+    expect(rows.map((row) => row.email)).toEqual([
+      "latest@example.com",
+      "boundary@example.com",
+    ]);
+  });
+
   it("reports names and phone numbers supplied during signup", () => {
     const users = [
       user("one", "2026-12-12T07:00:00.000Z", {

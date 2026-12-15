@@ -13,9 +13,11 @@ interface Signup {
 interface Props {
   date?: string
   signups?: Signup[]
+  periodStart?: string
+  periodEnd?: string
 }
 
-const DailySignupReport = ({ date = 'today', signups = [] }: Props) => (
+const DailySignupReport = ({ date = 'today', signups = [], periodStart, periodEnd }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>{`${signups.length} new signup${signups.length === 1 ? '' : 's'} on BBE School`}</Preview>
@@ -24,7 +26,9 @@ const DailySignupReport = ({ date = 'today', signups = [] }: Props) => (
         <Text style={brand}>BBE</Text>
         <Heading style={h1}>Daily signup report</Heading>
         <Text style={muted}>
-          {signups.length} new account{signups.length === 1 ? '' : 's'} in the 24 hours before {date} (UTC).
+          {periodStart && periodEnd
+            ? `${signups.length} new account${signups.length === 1 ? '' : 's'} from ${periodStart} through ${periodEnd}.`
+            : `${signups.length} new account${signups.length === 1 ? '' : 's'} in the 24 hours before ${date} (UTC).`}
         </Text>
         {signups.length === 0 ? (
           <Text style={row}>No one signed up in this period.</Text>

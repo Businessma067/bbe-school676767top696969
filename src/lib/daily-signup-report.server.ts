@@ -39,9 +39,10 @@ export function buildDailySignupRows(
   users: DailyReportAuthUser[],
   profiles: DailyReportProfile[],
   now: Date,
+  since?: Date,
 ): DailySignupRow[] {
   const endMs = now.getTime();
-  const startMs = endMs - REPORT_WINDOW_MS;
+  const startMs = since?.getTime() ?? endMs - REPORT_WINDOW_MS;
   const profileMap = new Map(profiles.map((profile) => [profile.user_id, profile]));
 
   return users
@@ -74,9 +75,9 @@ export function buildDailySignupRows(
     });
 }
 
-async function listRecentAuthUsers(now: Date): Promise<DailyReportAuthUser[]> {
+async function listRecentAuthUsers(now: Date, since?: Date): Promise<DailyReportAuthUser[]> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const startMs = now.getTime() - REPORT_WINDOW_MS;
+  const startMs = since?.getTime() ?? now.getTime() - REPORT_WINDOW_MS;
   const recent: DailyReportAuthUser[] = [];
 
   for (let page = 1; page <= MAX_AUTH_PAGES; page += 1) {
@@ -99,9 +100,9 @@ async function listRecentAuthUsers(now: Date): Promise<DailyReportAuthUser[]> {
   return recent;
 }
 
-export async function collectDailySignupRows(now: Date): Promise<DailySignupRow[]> {
+export async function collectDailySignupRows(now: Date, since?: Date): Promise<DailySignupRow[]> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const users = await listRecentAuthUsers(now);
+  const users = await listRecentAuthUsers(now, since);
   if (users.length === 0) return [];
 
   const { data, error } = await supabaseAdmin
@@ -110,16 +111,27 @@ export async function collectDailySignupRows(now: Date): Promise<DailySignupRow[
     .in("user_id", users.map((user) => user.id));
   if (error) throw error;
 
-  return buildDailySignupRows(users, data ?? [], now);
+  return buildDailySignupRows(users, data ?? [], now, since);
 }
 
-export async function sendDailySignupReport(now = new Date()) {
-  const signups = await collectDailySignupRows(now);
+export async function sendDailySignupReport(now = new Date(), since?: Date) {
+  const signups = await collectDailySignupRows(now, since);
   const date = now.toISOString().slice(0, 10);
   const result = await sendTemplateEmail("daily-signup-report", "info@bbe-school.com", {
-    templateData: { date, signups },
-    idempotencyKey: `daily-signup-report-${now.toISOString().slice(0, 13)}`,
+    templateData: {
+      date,
+      ...(since
+        ? { periodStart: formatUtc(since.toISOString()), periodEnd: formatUtc(now.toISOString()) }
+        : {}),
+      signups,
+    },
+    idempotencyKey: `daily-signup-report-${since ? `since-${since.toISOString()}-` : ""}${now.toISOString().slice(0, 13)}`,
   });
 
-  return { ...result, count: signups.length, windowEnd: now.toISOString() };
+  return {
+    ...result,
+    count: signups.length,
+    windowStart: (since ?? new Date(now.getTime() - REPORT_WINDOW_MS)).toISOString(),
+    windowEnd: now.toISOString(),
+  };
 }
