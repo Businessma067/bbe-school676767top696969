@@ -300,7 +300,7 @@ async function persistMockAttempt(input: {
         per_subject: input.perSubject,
         seconds_taken: input.secondsTaken,
         timed: input.timed,
-        answers: JSON.parse(JSON.stringify(answers)) as Json,
+        answers: JSON.parse(JSON.stringify(answers)) as NonNullable<Json>,
         status: "submitted",
         completed_at: new Date().toISOString(),
         flags: {},
@@ -322,7 +322,7 @@ async function persistMockAttempt(input: {
     per_subject: input.perSubject,
     seconds_taken: input.secondsTaken,
     timed: input.timed,
-    answers: JSON.parse(JSON.stringify(answers)) as Json,
+    answers: JSON.parse(JSON.stringify(answers)) as NonNullable<Json>,
     status: "submitted",
     completed_at: new Date().toISOString(),
   });
