@@ -21,6 +21,8 @@ import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { LocaleSync } from "../components/LocaleSync";
 import { DeferredChrome, lazyNamed } from "../components/DeferredChrome";
 import { DeferredGtag } from "../components/DeferredGtag";
+import { CookieConsent } from "../components/CookieConsent";
+import { CONSENT_DEFAULTS_SCRIPT } from "../lib/consent-bootstrap";
 import { DEFAULT_SOCIAL_IMAGE } from "@/lib/seo/social-image";
 import { getLocaleFromPath, isStudyContentPath } from "@/lib/i18n/locale-path";
 
@@ -159,6 +161,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
     ],
     scripts: [
+      { children: CONSENT_DEFAULTS_SCRIPT },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -198,7 +201,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        {children}
+        <div id="bbe-page">{children}</div>
+        <CookieConsent />
         <Scripts />
       </body>
     </html>

@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add and verify regional analytics/advertising consent, gate all Google signup measurement, and update privacy information.
 - [x] Restore daily signup reports: Lovable Cloud resumed and healthy on January 1, 2027; the live route accepted a test send to info@bbe-school.com (0 signups), confirmed by an email sent event. The active schedule remains 07:00 UTC daily (08:00 Vienna in winter, 09:00 in summer); four report tests pass.
 - [ ] Fix progress persistence/server errors first: replace filesystem-dependent tracking with durable database writes, preserve existing task records without duplicate mirroring, and verify authenticated write/read flows. Awaiting approval of the broader persistence change.
 - [ ] Fix economics saved chapter progress and global revision count without eagerly loading all question banks; verify reload and revision navigation after approval.

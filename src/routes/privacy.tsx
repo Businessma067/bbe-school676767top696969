@@ -14,6 +14,10 @@ export const Route = createFileRoute("/privacy")({
         content:
           "How BBE School collects, uses, and protects personal data under the GDPR and Ukrainian law.",
       },
+      { property: "og:title", content: "Privacy Policy · BBE School" },
+      { property: "og:description", content: "How BBE School uses personal data, analytics, advertising measurement, and your cookie choices." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
@@ -24,7 +28,7 @@ export function PrivacyPage() {
       <SiteHeader compact maxWidthClassName="max-w-3xl" showNav={false} showMobileNav={false} />
       <div className="mx-auto max-w-3xl px-6 py-16">
         <h1 className="font-display text-3xl font-bold tracking-tight">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated: 08.09.2026</p>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: 01.01.2027</p>
 
         <div className="mt-8 space-y-10 text-sm leading-relaxed text-foreground">
           <section className="space-y-4">
@@ -220,8 +224,8 @@ export function PrivacyPage() {
               </li>
               <li>
                 <strong className="font-semibold">Google</strong>, Google sign-in (when you choose
-                that option), and Search Console / Analytics for website indexing and usage
-                analytics where enabled
+                that option), Search Console for website indexing, and Google Ads for signup
+                conversion measurement and advertising optimization when advertising tracking is permitted
               </li>
               <li>
                 <strong className="font-semibold">AI providers (e.g., Anthropic, OpenAI)</strong>,
@@ -276,11 +280,36 @@ export function PrivacyPage() {
               <li>
                 Understand how the Site and Service are used, so we can improve them (analytics)
               </li>
+              <li>Measure completed signups and the effectiveness of our advertising</li>
             </ul>
             <p>
-              You can control or disable non-essential cookies through your browser settings.
+              We count visits without identifying you. With analytics permission, Lovable also
+              measures clicks. Advertising measurement uses Google Ads cookies and similar
+              technologies, and can share page URLs, technical device information, advertising
+              click identifiers, and the fact that a signup was completed with Google. This helps
+              us measure advertising effectiveness and optimize our campaigns. We do not include
+              your name, email address, or phone number in signup conversion events.
+            </p>
+            <p>
+              Our regional banner asks visitors in the EU/EEA, UK, Switzerland, and Canada to choose
+              separately for analytics and advertising. If location cannot be established, we ask
+              as well. The Google Ads tag and signup events stay blocked in those regions until
+              advertising is accepted. Elsewhere, ordinary advertising measurement may run unless
+              you reject it or your browser sends a Global Privacy Control signal. Only permitted
+              future events are measured; accepting later does not replay previously blocked signups.
+            </p>
+            <p>
+              Use the permanent Cookie settings link at the bottom of any page to accept, reject,
+              or withdraw either permission. We store these choices with their time on your device;
+              grants last up to one year, and refusals may be requested again after 183 days while
+              tracking remains blocked. Necessary services are not disabled by rejecting tracking.
+              You can also control or disable non-essential cookies through your browser settings.
               Disabling strictly necessary cookies may prevent parts of the Service, such as login,
               from working correctly.
+            </p>
+            <p>
+              For Google's information about its advertising services, see{" "}
+              <a href="https://business.safety.google/privacy/" className="text-primary hover:underline" target="_blank" rel="noreferrer">Google's business privacy information</a>.
             </p>
           </section>
 

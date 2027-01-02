@@ -1,11 +1,14 @@
 import { useEffect } from "react";
+import { permitsOrdinaryAds, updateGoogleAdConsent } from "../lib/ad-consent";
+import { onConsentChange } from "../lib/consent";
 
 /** Google Ads conversion / remarketing tag (gtag.js). */
 const GOOGLE_ADS_ID = "AW-18483566972";
 
 /** Load gtag now; resolves once the script loaded (or failed / timed out). */
-export function loadGtagNow(maxWaitMs = 2500): Promise<void> {
-  if (typeof document === "undefined") return Promise.resolve();
+export async function loadGtagNow(maxWaitMs = 2500): Promise<void> {
+  if (typeof document === "undefined") return;
+  if (!(await permitsOrdinaryAds())) return;
   const w = window as Window & { __bbeGtagReady?: Promise<void> };
   if (!w.__bbeGtagReady) w.__bbeGtagReady = injectGtag();
   return Promise.race([
@@ -23,9 +26,11 @@ function injectGtag(): Promise<void> {
       w.dataLayer = w.dataLayer || [];
       w.gtag =
         w.gtag ||
-        function gtag(...args: unknown[]) {
-          w.dataLayer?.push(args);
+        function gtag() {
+          w.dataLayer?.push(arguments);
         };
+      updateGoogleAdConsent("granted");
+      w.gtag("set", "developer_id.dZjgwMW", true);
       w.gtag("js", new Date());
       w.gtag("config", GOOGLE_ADS_ID);
 
@@ -45,10 +50,13 @@ export function DeferredGtag() {
     let cancelled = false;
     let idleId: number | undefined;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const unsubscribe = onConsentChange(() => {
+      if (!cancelled) void loadGtagNow();
+    });
 
     if (window.location.pathname.replace(/^\/(de|uk)(?=\/)/, "").startsWith("/signup-complete")) {
       void loadGtagNow();
-      return;
+      return unsubscribe;
     }
 
     const load = () => {
@@ -64,6 +72,7 @@ export function DeferredGtag() {
 
     return () => {
       cancelled = true;
+      unsubscribe();
       if (idleId !== undefined && "cancelIdleCallback" in window) {
         window.cancelIdleCallback(idleId);
       }
@@ -88,9 +97,13 @@ export function reportSignupConversion(maxWaitMs = 2500): Promise<void> {
     gtag?: (...args: unknown[]) => void;
   };
   if (!w.__bbeSignupConversion) {
-    w.__bbeSignupConversion = loadGtagNow(maxWaitMs).then(
-      () =>
-        new Promise<void>((resolve) => {
+    // Cache blocked outcomes too: later consent must not replay an old signup.
+    w.__bbeSignupConversion = (async () => {
+      if (!(await permitsOrdinaryAds())) return;
+      await loadGtagNow(maxWaitMs);
+      // A visitor may withdraw permission while the script is still loading.
+      if (!(await permitsOrdinaryAds())) return;
+      await new Promise<void>((resolve) => {
           const done = setTimeout(resolve, maxWaitMs);
           w.gtag?.("event", "conversion", {
             send_to: SIGNUP_SEND_TO,
@@ -99,8 +112,8 @@ export function reportSignupConversion(maxWaitMs = 2500): Promise<void> {
               resolve();
             },
           });
-        }),
-    );
+        });
+    })();
   }
   return w.__bbeSignupConversion;
 }
